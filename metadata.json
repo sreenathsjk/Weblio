@@ -1,0 +1,6 @@
+{
+  "name": "Weblio",
+  "description": "Verified digital products marketplace for code, scripts, web apps, mobile apps, and UI kits with secure delivery and automated safety scanning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
