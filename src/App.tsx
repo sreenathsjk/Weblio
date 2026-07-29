@@ -164,7 +164,8 @@ export default function App() {
       params.append('sortBy', sortBy);
 
       const res = await fetch(`/api/products?${params.toString()}`);
-      if (res.ok) {
+      const contentType = res.headers.get("content-type");
+      if (res.ok && contentType && contentType.includes("application/json")) {
         const data = await res.json();
         if (data.products && Array.isArray(data.products)) {
           setProducts(data.products);
@@ -201,9 +202,10 @@ export default function App() {
   const handleSelectProduct = async (product: Product) => {
     try {
       const res = await fetch(`/api/products/${product.id}`);
-      const data = await res.json();
-      if (res.ok) {
-        setSelectedProduct(data.product);
+      const contentType = res.headers.get("content-type");
+      if (res.ok && contentType && contentType.includes("application/json")) {
+        const data = await res.json();
+        setSelectedProduct(data.product || product);
         setProductReviews(data.reviews || []);
         setProductQA(data.qa || []);
       } else {

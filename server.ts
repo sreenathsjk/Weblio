@@ -143,11 +143,11 @@ const getGeminiClient = () => {
   });
 };
 
-async function startServer() {
-  const app = express();
-  const PORT = 3000;
+export const app = express();
+app.use(express.json({ limit: '50mb' }));
 
-  app.use(express.json({ limit: '50mb' }));
+async function startServer() {
+  const PORT = 3000;
 
   // --- AUTH API ROUTES ---
   app.post('/api/auth/signup', (req, res) => {
@@ -783,9 +783,15 @@ Support & Dispute Desk: https://weblio.dev/support
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Weblio Full-Stack Server running on http://0.0.0.0:${PORT}`);
-  });
+  if (process.env.VERCEL !== '1') {
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Weblio Full-Stack Server running on http://0.0.0.0:${PORT}`);
+    });
+  }
 }
 
-startServer();
+if (process.env.VERCEL !== '1') {
+  startServer();
+}
+
+export default app;
