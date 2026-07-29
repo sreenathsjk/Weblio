@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Product, LicenseOption, Order, Review, PreSaleQuestion, User, UserRole } from './types';
+import { INITIAL_PRODUCTS } from './data/seedProducts';
 import { Navbar } from './components/Navbar';
 import { SidebarNavigation } from './components/SidebarNavigation';
 import { ProductCard } from './components/ProductCard';
@@ -19,8 +20,8 @@ import {
 } from 'lucide-react';
 
 export default function App() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loadingProducts, setLoadingProducts] = useState(true);
+  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
+  const [loadingProducts, setLoadingProducts] = useState(false);
 
   // Authentication State
   const [currentUser, setCurrentUser] = useState<User | null>(() => {
@@ -119,6 +120,38 @@ export default function App() {
   // Orders count badge state
   const [ordersCount, setOrdersCount] = useState<number>(1);
 
+  // Client-side filtering fallback for static deployments (e.g. Vercel)
+  const applyClientSideFilters = () => {
+    let list = [...INITIAL_PRODUCTS];
+    if (currentCategory !== 'All') {
+      list = list.filter(p => p.category === currentCategory);
+    }
+    if (searchQuery.trim()) {
+      const q = searchQuery.trim().toLowerCase();
+      list = list.filter(p =>
+        p.title.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.tagline.toLowerCase().includes(q) ||
+        p.techStack.some(t => t.toLowerCase().includes(q))
+      );
+    }
+    if (selectedTechStack !== 'All') {
+      list = list.filter(p => p.techStack.includes(selectedTechStack));
+    }
+    list = list.filter(p => p.price <= maxPrice);
+
+    if (sortBy === 'price_asc') {
+      list.sort((a, b) => a.price - b.price);
+    } else if (sortBy === 'price_desc') {
+      list.sort((a, b) => b.price - a.price);
+    } else if (sortBy === 'rating') {
+      list.sort((a, b) => b.rating - a.rating);
+    } else if (sortBy === 'popular') {
+      list.sort((a, b) => b.salesCount - a.salesCount);
+    }
+    setProducts(list);
+  };
+
   // Fetch Products with filters
   const fetchProducts = async () => {
     setLoadingProducts(true);
@@ -131,12 +164,18 @@ export default function App() {
       params.append('sortBy', sortBy);
 
       const res = await fetch(`/api/products?${params.toString()}`);
-      const data = await res.json();
-      if (res.ok && data.products) {
-        setProducts(data.products);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.products && Array.isArray(data.products)) {
+          setProducts(data.products);
+          setLoadingProducts(false);
+          return;
+        }
       }
+      applyClientSideFilters();
     } catch (err) {
-      console.error('Error fetching products:', err);
+      console.warn('Backend API unavailable, using client-side fallback:', err);
+      applyClientSideFilters();
     } finally {
       setLoadingProducts(false);
     }
@@ -145,6 +184,18 @@ export default function App() {
   useEffect(() => {
     fetchProducts();
   }, [currentCategory, searchQuery, selectedTechStack, maxPrice, sortBy]);
+
+  // Deep-linking support for shared product URLs (?product=prod-X)
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const productIdParam = urlParams.get('product');
+    if (productIdParam && products.length > 0 && !selectedProduct) {
+      const match = products.find(p => p.id === productIdParam);
+      if (match) {
+        handleSelectProduct(match);
+      }
+    }
+  }, [products]);
 
   // Fetch full details for a product modal
   const handleSelectProduct = async (product: Product) => {
@@ -423,10 +474,10 @@ export default function App() {
                 <p className="text-xs font-semibold text-[#1dbf73]">Loading verified marketplace listings...</p>
               </div>
             ) : products.length === 0 ? (
-              <div className="bg-white border border-gray-200 rounded-2xl p-12 text-center text-gray-500 space-y-3 shadow-xs">
+              <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-12 text-center text-gray-500 dark:text-gray-400 space-y-3 shadow-xs">
                 <FileCode className="w-12 h-12 text-[#1dbf73] mx-auto" />
-                <h3 className="text-base font-bold text-gray-800">No Gigs Found</h3>
-                <p className="text-xs text-gray-500 max-w-sm mx-auto">Try adjusting your category filter, tech stack selection, or search keywords.</p>
+                <h3 className="text-base font-bold text-gray-900 dark:text-gray-100">No Marketplace Listings Found</h3>
+                <p className="text-xs text-gray-500 dark:text-gray-400 max-w-sm mx-auto">Try adjusting your category filter, tech stack selection, max price slider, or search keywords.</p>
                 <button
                   onClick={() => {
                     setCurrentCategory('All');
@@ -434,7 +485,7 @@ export default function App() {
                     setSelectedTechStack('All');
                     setMaxPrice(50000);
                   }}
-                  className="bg-[#1dbf73] hover:bg-[#19a463] text-white font-bold text-xs px-4 py-2 rounded-lg"
+                  className="bg-[#1dbf73] hover:bg-[#19a463] text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer transition-all shadow-xs"
                 >
                   Reset Filters
                 </button>
