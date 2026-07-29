@@ -408,32 +408,32 @@ export default function App() {
             </div>
 
             {/* Filter & Sorting Controls Toolbar */}
-            <div className="bg-white border border-gray-200 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+            <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm transition-colors">
               
               <div className="flex items-center gap-3 flex-wrap">
                 {/* Tech Stack Filter Dropdown */}
-                <div className="flex items-center gap-1.5 bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-xs text-gray-800 focus-within:border-[#1dbf73]">
+                <div className="flex items-center gap-1.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-1.5 text-xs text-gray-800 dark:text-gray-200 focus-within:border-[#1dbf73]">
                   <Filter className="w-3.5 h-3.5 text-[#1dbf73]" />
-                  <span className="text-gray-500 font-medium">Stack:</span>
+                  <span className="text-gray-500 dark:text-gray-400 font-medium">Stack:</span>
                   <select
                     value={selectedTechStack}
                     onChange={(e) => setSelectedTechStack(e.target.value)}
-                    className="bg-transparent font-bold text-gray-900 focus:outline-none cursor-pointer"
+                    className="bg-transparent font-bold text-gray-900 dark:text-gray-100 focus:outline-none cursor-pointer"
                   >
-                    <option value="All" className="bg-white text-gray-900">All Stacks</option>
-                    <option value="Next.js 15" className="bg-white text-gray-900">Next.js 15</option>
-                    <option value="React 19" className="bg-white text-gray-900">React 19</option>
-                    <option value="Python" className="bg-white text-gray-900">Python</option>
-                    <option value="Flutter" className="bg-white text-gray-900">Flutter</option>
-                    <option value="Go" className="bg-white text-gray-900">Go</option>
-                    <option value="Tailwind CSS v4" className="bg-white text-gray-900">Tailwind v4</option>
+                    <option value="All" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">All Stacks</option>
+                    <option value="Next.js 15" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">Next.js 15</option>
+                    <option value="React 19" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">React 19</option>
+                    <option value="Python" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">Python</option>
+                    <option value="Flutter" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">Flutter</option>
+                    <option value="Go" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">Go</option>
+                    <option value="Tailwind CSS v4" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">Tailwind v4</option>
                   </select>
                 </div>
 
                 {/* Price Range Slider */}
-                <div className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-xs text-gray-800">
+                <div className="flex items-center gap-2 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-1.5 text-xs text-gray-800 dark:text-gray-200">
                   <SlidersHorizontal className="w-3.5 h-3.5 text-[#1dbf73]" />
-                  <span className="text-gray-500 font-medium">Max Price:</span>
+                  <span className="text-gray-500 dark:text-gray-400 font-medium">Max Price:</span>
                   <span className="font-extrabold text-[#1dbf73]">₹{maxPrice}</span>
                   <input
                     type="range"
@@ -449,23 +449,67 @@ export default function App() {
 
               {/* Sorting Selector */}
               <div className="flex items-center gap-2 self-end md:self-auto">
-                <span className="text-xs text-gray-500 flex items-center gap-1 font-medium">
+                <span className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 font-medium">
                   <ArrowUpDown className="w-3.5 h-3.5 text-[#1dbf73]" /> Sort by:
                 </span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-gray-50 border border-gray-200 text-gray-800 rounded-lg px-3 py-1.5 text-xs font-bold focus:outline-none focus:border-[#1dbf73] cursor-pointer"
+                  className="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 rounded-lg px-3 py-1.5 text-xs font-bold focus:outline-none focus:border-[#1dbf73] cursor-pointer"
                 >
-                  <option value="newest" className="bg-white text-gray-900">Newest Releases</option>
-                  <option value="popular" className="bg-white text-gray-900">Most Popular / Sales</option>
-                  <option value="rating" className="bg-white text-gray-900">Highest Rated ★</option>
-                  <option value="price_asc" className="bg-white text-gray-900">Price: Low to High</option>
-                  <option value="price_desc" className="bg-white text-gray-900">Price: High to Low</option>
+                  <option value="newest" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">Newest Releases</option>
+                  <option value="popular" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">Most Popular / Sales</option>
+                  <option value="rating" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">Highest Rated ★</option>
+                  <option value="price_asc" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">Price: Low to High</option>
+                  <option value="price_desc" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">Price: High to Low</option>
                 </select>
               </div>
 
             </div>
+
+            {/* Active Filters Bar */}
+            {(currentCategory !== 'All' || searchQuery.trim() !== '' || selectedTechStack !== 'All' || maxPrice < 50000) && (
+              <div className="flex items-center justify-between gap-3 bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/40 rounded-xl px-4 py-2.5 text-xs">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-bold text-[#1dbf73] dark:text-emerald-400">Active Filters:</span>
+                  {currentCategory !== 'All' && (
+                    <span className="inline-flex items-center gap-1 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 border border-emerald-300 dark:border-emerald-700 px-2 py-0.5 rounded-md font-semibold">
+                      Category: {currentCategory}
+                      <button onClick={() => setCurrentCategory('All')} className="text-gray-400 hover:text-red-500 font-bold ml-1 cursor-pointer">×</button>
+                    </span>
+                  )}
+                  {searchQuery.trim() !== '' && (
+                    <span className="inline-flex items-center gap-1 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 border border-emerald-300 dark:border-emerald-700 px-2 py-0.5 rounded-md font-semibold">
+                      Search: "{searchQuery}"
+                      <button onClick={() => setSearchQuery('')} className="text-gray-400 hover:text-red-500 font-bold ml-1 cursor-pointer">×</button>
+                    </span>
+                  )}
+                  {selectedTechStack !== 'All' && (
+                    <span className="inline-flex items-center gap-1 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 border border-emerald-300 dark:border-emerald-700 px-2 py-0.5 rounded-md font-semibold">
+                      Stack: {selectedTechStack}
+                      <button onClick={() => setSelectedTechStack('All')} className="text-gray-400 hover:text-red-500 font-bold ml-1 cursor-pointer">×</button>
+                    </span>
+                  )}
+                  {maxPrice < 50000 && (
+                    <span className="inline-flex items-center gap-1 bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 border border-emerald-300 dark:border-emerald-700 px-2 py-0.5 rounded-md font-semibold">
+                      Max Price: ₹{maxPrice}
+                      <button onClick={() => setMaxPrice(50000)} className="text-gray-400 hover:text-red-500 font-bold ml-1 cursor-pointer">×</button>
+                    </span>
+                  )}
+                </div>
+                <button
+                  onClick={() => {
+                    setCurrentCategory('All');
+                    setSearchQuery('');
+                    setSelectedTechStack('All');
+                    setMaxPrice(50000);
+                  }}
+                  className="text-[#1dbf73] hover:text-[#19a463] font-extrabold hover:underline cursor-pointer shrink-0"
+                >
+                  Clear All
+                </button>
+              </div>
+            )}
 
             {/* PRODUCT GRID */}
             {loadingProducts ? (
@@ -477,7 +521,9 @@ export default function App() {
               <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-12 text-center text-gray-500 dark:text-gray-400 space-y-3 shadow-xs">
                 <FileCode className="w-12 h-12 text-[#1dbf73] mx-auto" />
                 <h3 className="text-base font-bold text-gray-900 dark:text-gray-100">No Marketplace Listings Found</h3>
-                <p className="text-xs text-gray-500 dark:text-gray-400 max-w-sm mx-auto">Try adjusting your category filter, tech stack selection, max price slider, or search keywords.</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 max-w-sm mx-auto">
+                  No products matched {currentCategory !== 'All' ? `category "${currentCategory}"` : 'your current filter setup'}.
+                </p>
                 <button
                   onClick={() => {
                     setCurrentCategory('All');
@@ -487,7 +533,7 @@ export default function App() {
                   }}
                   className="bg-[#1dbf73] hover:bg-[#19a463] text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer transition-all shadow-xs"
                 >
-                  Reset Filters
+                  Reset All Filters
                 </button>
               </div>
             ) : (

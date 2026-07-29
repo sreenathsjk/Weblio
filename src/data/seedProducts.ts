@@ -13,7 +13,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       { type: 'Extended / Commercial', price: 7999, description: 'Use in unlimited commercial SaaS projects or client builds.' },
       { type: 'Unrestricted Resell', price: 19999, description: 'Sell as your own white-label template or bundle.' }
     ],
-    techStack: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'Stripe', 'PostgreSQL', 'Prisma'],
+    techStack: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Stripe', 'PostgreSQL', 'Prisma'],
     sellerId: 'dev-alex',
     sellerName: 'Alex Rivers (Senior Stack Lead)',
     sellerRating: 4.9,
@@ -49,7 +49,7 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Server Actions with Zod Validation',
       'Stripe Webhooks with Idempotency Key',
       'PostgreSQL schema with Cascade deletes & index optimization',
-      'Responsive Shadcn UI components'
+      'Responsive Tailwind CSS v4 components'
     ],
     installationInstructions: '1. Unzip folder\n2. npm install\n3. Copy .env.example to .env.local and add DB credentials\n4. npx prisma db push\n5. npm run dev'
   },
@@ -103,6 +103,57 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Includes ready-to-use Docker compose file'
     ],
     installationInstructions: '1. pip install -r requirements.txt\n2. Set GEMINI_API_KEY and GITHUB_TOKEN in .env\n3. uvicorn main:app --reload'
+  },
+  {
+    id: 'prod-3',
+    title: 'PulseChat AI — Realtime Multi-Room Workspace & AI Assistant',
+    tagline: 'Modern React 19 & Express web app with WebSockets, Markdown rendering, and Gemini AI integration',
+    category: 'Web Apps',
+    description: 'PulseChat AI is a full-featured collaboration web app featuring real-time group chat rooms, thread support, file sharing, and built-in Gemini AI code assistant bots. Perfect for tech teams, remote startups, or customer support platforms.',
+    price: 2499,
+    licenses: [
+      { type: 'Single Project', price: 2499, description: 'Use for 1 production web app deployment.' },
+      { type: 'Extended / Commercial', price: 5999, description: 'Deploy for unlimited organizations or client projects.' },
+      { type: 'Unrestricted Resell', price: 14999, description: 'Re-brand and sell as a whitelabel SaaS.' }
+    ],
+    techStack: ['React 19', 'Express', 'Gemini API', 'Tailwind CSS v4', 'Socket.io', 'TypeScript'],
+    sellerId: 'dev-alex',
+    sellerName: 'Alex Rivers (Senior Stack Lead)',
+    sellerRating: 4.9,
+    sellerSalesCount: 142,
+    sellerResponseTime: '< 1 hour',
+    liveDemoUrl: 'https://demo.vercel.store',
+    previewImages: [
+      'https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80'
+    ],
+    uploadedFileName: 'pulsechat-ai-v1.2.zip',
+    fileSizeMb: 11.2,
+    safetyScan: {
+      scannedAt: '2026-07-29 08:20:00 UTC',
+      status: 'passed',
+      malwareCheck: 'clean',
+      checksumSha256: '99887766554433221100aabbccddeeff99887766554433221100aabbccddeeff',
+      fileCount: 92,
+      archiveSizeMb: 11.2,
+      detectedFiles: ['package.json', 'server.ts', 'src/App.tsx', 'src/components/ChatRoom.tsx'],
+      findings: ['0 Malicious Signatures', 'Clean Socket.io implementation', 'Strict TypeScript compliance'],
+      executableCheck: 'clean',
+      matchedDeclaredContent: true
+    },
+    status: 'active',
+    salesCount: 52,
+    rating: 4.9,
+    reviewCount: 18,
+    createdAt: '2026-07-20',
+    featured: true,
+    codeHighlights: [
+      'WebSocket bi-directional messaging engine',
+      'Gemini AI streaming response parser',
+      'Tailwind CSS v4 dark/light adaptive layout',
+      'JWT Authentication & Room Permissions'
+    ],
+    installationInstructions: '1. npm install\n2. Set GEMINI_API_KEY in .env\n3. npm run dev'
   },
   {
     id: 'prod-4',
@@ -256,5 +307,106 @@ export const INITIAL_PRODUCTS: Product[] = [
       'Helm chart values for staging and production'
     ],
     installationInstructions: '1. cd terraform && terraform init && terraform apply\n2. kubectl apply -f helm/'
+  },
+  {
+    id: 'prod-7',
+    title: 'FitPulse — Cross-Platform Flutter Fitness & Workout App',
+    tagline: 'Complete iOS & Android fitness app with offline caching, workout timer, and Firebase Auth',
+    category: 'Mobile Apps',
+    description: 'FitPulse is a beautifully styled Flutter mobile application featuring exercise video guides, custom workout plan builder, health metric graphs, and background timer notifications. Built with clean BLoC architecture for iOS and Android.',
+    price: 3499,
+    licenses: [
+      { type: 'Single Project', price: 3499, description: 'Publish 1 iOS or Android app to App Store / Play Store.' },
+      { type: 'Extended / Commercial', price: 7999, description: 'Publish unlimited app store listings or client apps.' },
+      { type: 'Unrestricted Resell', price: 18999, description: 'Sell raw Flutter source or template package.' }
+    ],
+    techStack: ['Flutter', 'Dart', 'Firebase', 'GraphQL'],
+    sellerId: 'dev-elena',
+    sellerName: 'Elena Rostova (UI/UX Architect)',
+    sellerRating: 4.9,
+    sellerSalesCount: 340,
+    sellerResponseTime: '< 1 hour',
+    liveDemoUrl: 'https://demo.vercel.store',
+    previewImages: [
+      'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=1200&q=80'
+    ],
+    uploadedFileName: 'fitpulse-flutter-v1.5.zip',
+    fileSizeMb: 18.5,
+    safetyScan: {
+      scannedAt: '2026-07-26 11:00:00 UTC',
+      status: 'passed',
+      malwareCheck: 'clean',
+      checksumSha256: '556677889900aabbccddeeff0011223344556677889900aabbccddeeff001122',
+      fileCount: 110,
+      archiveSizeMb: 18.5,
+      detectedFiles: ['pubspec.yaml', 'lib/main.dart', 'lib/bloc/workout_bloc.dart', 'android/app/build.gradle'],
+      findings: ['0 Malicious Executables', 'Clean Dart AST', 'No unverified native plugins'],
+      executableCheck: 'clean',
+      matchedDeclaredContent: true
+    },
+    status: 'active',
+    salesCount: 61,
+    rating: 4.9,
+    reviewCount: 20,
+    createdAt: '2026-07-12',
+    featured: false,
+    codeHighlights: [
+      'Flutter BLoC pattern state management',
+      'Hive local database for instant offline caching',
+      'Smooth 60fps custom painter workout progress rings',
+      'Ready for App Store & Google Play submission'
+    ],
+    installationInstructions: '1. flutter pub get\n2. Add google-services.json / GoogleService-Info.plist\n3. flutter run'
+  },
+  {
+    id: 'prod-8',
+    title: 'FlowBoard — Kanban & Workspace Management Web App',
+    tagline: 'Modern drag-and-drop project management tool built with Next.js 15, React 19, and Tailwind v4',
+    category: 'Web Apps',
+    description: 'FlowBoard is an intuitive project management web app featuring customizable Kanban columns, task assignment, deadline tracking, labels, sub-tasks, and real-time activity audit logs.',
+    price: 1899,
+    licenses: [
+      { type: 'Single Project', price: 1899, description: '1 team or client web app installation.' },
+      { type: 'Extended / Commercial', price: 4499, description: 'Unlimited internal or client team deployments.' },
+      { type: 'Unrestricted Resell', price: 11999, description: 'Whitelabel & resell source code.' }
+    ],
+    techStack: ['Next.js 15', 'React 19', 'Tailwind CSS v4', 'PostgreSQL', 'TypeScript'],
+    sellerId: 'dev-alex',
+    sellerName: 'Alex Rivers (Senior Stack Lead)',
+    sellerRating: 4.9,
+    sellerSalesCount: 142,
+    sellerResponseTime: '< 1 hour',
+    liveDemoUrl: 'https://demo.vercel.store',
+    previewImages: [
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80'
+    ],
+    uploadedFileName: 'flowboard-v2.0.zip',
+    fileSizeMb: 9.8,
+    safetyScan: {
+      scannedAt: '2026-07-28 15:00:00 UTC',
+      status: 'passed',
+      malwareCheck: 'clean',
+      checksumSha256: '3344556677889900aabbccddeeff0011223344556677889900aabbccddeeff00',
+      fileCount: 78,
+      archiveSizeMb: 9.8,
+      detectedFiles: ['package.json', 'src/app/board/page.tsx', 'src/components/KanbanColumn.tsx'],
+      findings: ['0 Malicious Signatures', 'Clean Drag-and-Drop Hooks', 'Strict TypeScript compliance'],
+      executableCheck: 'clean',
+      matchedDeclaredContent: true
+    },
+    status: 'active',
+    salesCount: 47,
+    rating: 4.8,
+    reviewCount: 16,
+    createdAt: '2026-07-18',
+    featured: false,
+    codeHighlights: [
+      'Optimistic UI state updates for instant card drag & drop',
+      'PostgreSQL schema with workspace multi-tenancy',
+      'Tailwind v4 responsive board column auto-scroll'
+    ],
+    installationInstructions: '1. npm install\n2. npx prisma db push\n3. npm run dev'
   }
 ];
