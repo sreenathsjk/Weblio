@@ -168,9 +168,19 @@ export default function App() {
       if (res.ok && contentType && contentType.includes("application/json")) {
         const data = await res.json();
         if (data.products && Array.isArray(data.products)) {
-          setProducts(data.products);
-          setLoadingProducts(false);
-          return;
+          if (data.products.length > 0) {
+            setProducts(data.products);
+            setLoadingProducts(false);
+            return;
+          } else {
+            // Check if user has active filters
+            const hasActiveFilters = currentCategory !== 'All' || searchQuery.trim() !== '' || selectedTechStack !== 'All' || maxPrice < 50000;
+            if (hasActiveFilters) {
+              setProducts([]);
+              setLoadingProducts(false);
+              return;
+            }
+          }
         }
       }
       applyClientSideFilters();

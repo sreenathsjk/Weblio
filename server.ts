@@ -241,7 +241,7 @@ async function startServer() {
   // --- API ROUTES ---
 
   // 1. GET ALL PRODUCTS (with search, category, tech stack, price filters, sorting)
-  app.get('/api/products', (req, res) => {
+  app.get(['/api/products', '/products'], (req, res) => {
     const { category, search, techStack, maxPrice, sortBy } = req.query;
 
     let filtered = [...products];
@@ -285,7 +285,7 @@ async function startServer() {
   });
 
   // 2. GET PRODUCT DETAILS BY ID
-  app.get('/api/products/:id', (req, res) => {
+  app.get(['/api/products/:id', '/products/:id'], (req, res) => {
     const product = products.find(p => p.id === req.params.id);
     if (!product) {
       return res.status(404).json({ error: 'Product not found' });
