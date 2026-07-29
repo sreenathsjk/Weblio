@@ -4,9 +4,8 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
-  const isGitHubPages = process.env.GITHUB_ACTIONS === 'true';
   return {
-    base: isGitHubPages ? '/Weblio/' : './',
+    base: './',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
